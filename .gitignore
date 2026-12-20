@@ -1,0 +1,46 @@
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.postman_environment.json
+*.postman_globals.json
+*.postman_local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# Private notes and the course download
+private/
+/FS-S1_starter_files*/
+/FS-S1_starter_files*.zip
+
+# Keep raw captures and TLS key logs local, including compressed copies.
+*.[pP][cC][aA][pP]*
+*.[cC][aA][pP]
+*.[cC][aA][pP].*
+*.keylog
+sslkeylog*
+
+# Only stage the expected lab exports after reviewing their contents.
+/network/wireshark/*
+!/network/wireshark/.gitkeep
+!network/wireshark/https-to-api.pcapng
+!network/wireshark/plain-http.pcapng
+
+/network/curl/*
+!/network/curl/.gitkeep
+!/network/curl/01-dns-lookup.txt
+!/network/curl/02-timing.txt
+!/network/curl/03-get-customer.txt
+!/network/curl/04-head.txt
+!/network/curl/05-post-task.txt
+!/network/curl/06-not-found.txt
+!/network/curl/07-plain-http.txt
+
+/postman/*
+!/postman/.gitkeep
+!/postman/nilepantry-api-exploration.postman_collection.json
