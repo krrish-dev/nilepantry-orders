@@ -1,0 +1,105 @@
+GitHub Actions / Ubuntu / 20 December 2026
+https://github.com/krrish-dev/nilepantry-orders/actions/runs/50631573090
+Selected headers and local connection details removed for privacy.
+
+curl -q -sS --max-time 20 -v --http1.1 https://jsonplaceholder.typicode.com/users/1
+* Host jsonplaceholder.typicode.com:443 was resolved.
+* IPv6: 2606:4700:3033::6815:3b13, 2606:4700:3037::ac43:a797
+* IPv4: 104.21.59.19, 172.67.167.151
+*   Trying [2606:4700:3033::6815:3b13]:443...
+* Immediate connect fail for 2606:4700:3033::6815:3b13: Network is unreachable
+*   Trying 104.21.59.19:443...
+* ALPN: curl offers http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1580 bytes data]
+* SSL Trust Anchors:
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [1210 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [25 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [2498 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [78 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ecPublicKey
+* ALPN: server accepted http/1.1
+* Server certificate:
+*   subject: CN=typicode.com
+*   start date: Nov 25 02:55:20 2026 GMT
+*   expire date: Feb 23 03:53:50 2027 GMT
+*   issuer: C=US; O=Google Trust Services; CN=WE1
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+*   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+*   subjectAltName: "jsonplaceholder.typicode.com" matches cert's "*.typicode.com"
+* SSL certificate verified via OpenSSL.
+* using HTTP/1.x
+} [5 bytes data]
+> GET /users/1 HTTP/1.1
+> Host: jsonplaceholder.typicode.com
+> User-Agent: curl/8.18.0
+> Accept: */*
+>
+* Request completely sent off
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+< HTTP/1.1 200 OK
+< Date: Sun, 20 Dec 2026 13:31:39 GMT
+< Content-Type: application/json; charset=utf-8
+< Content-Length: 509
+< Connection: keep-alive
+< access-control-allow-credentials: true
+< Cache-Control: max-age=43200
+< etag: W/"1fd-+2Y3G3w049iSZtw5t1mzSnunngE"
+< expires: -1
+< pragma: no-cache
+< vary: Origin, Accept-Encoding
+< x-content-type-options: nosniff
+< x-powered-by: Express
+< x-ratelimit-limit: 3600000
+< x-ratelimit-remaining: 3597551
+< x-ratelimit-reset: 1795027565
+< Accept-Ranges: bytes
+< Age: 26770
+< cf-cache-status: HIT
+< Server: cloudflare
+< alt-svc: h3=":443"; ma=86400
+<
+{ [420 bytes data]
+* Connection #0 to host jsonplaceholder.typicode.com:443 left intact
+{
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+}

@@ -1,0 +1,11 @@
+GitHub Actions / Ubuntu / 20 December 2026
+https://github.com/krrish-dev/nilepantry-orders/actions/runs/50631573090
+Selected headers and local connection details removed for privacy.
+
+curl -q -sS --max-time 20 -o /dev/null -w "time_namelookup=%{time_namelookup}\ntime_connect=%{time_connect}\ntime_appconnect=%{time_appconnect}\ntime_starttransfer=%{time_starttransfer}\ntime_total=%{time_total}\nhttp_code=%{http_code}\n" https://jsonplaceholder.typicode.com/users/1
+time_namelookup=0.006706
+time_connect=0.013310
+time_appconnect=0.023847
+time_starttransfer=0.034713
+time_total=0.034776
+http_code=200
