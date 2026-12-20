@@ -1,0 +1,46 @@
+name: Live API evidence
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency: nilepantry-live-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Measure the public test API once
+        shell: bash
+        run: |
+          mkdir evidence
+          api=https://jsonplaceholder.typicode.com
+          # Keep the server response and timings but exclude local paths and identifiers.
+          measure() {
+            file=$1
+            shift
+            curl -q -sS --max-time 20 "$@" > "$RUNNER_TEMP/response" 2>&1 || echo "curl failed for $file"
+            sed -E '/([Ss]et-[Cc]ookie|[Cc]ookie|[Aa]uthorization|[Cc][Ff]-[Rr][Aa][Yy]|[Rr]eport-[Tt]o|[Nn][Ee][Ll]):|[Ll]ocal port|[Cc][Aa](file|path):| from .* port /d;s/\r$//;s/ +$//' "$RUNNER_TEMP/response" > "evidence/$file.txt"
+          }
+          measure 02-timing -o /dev/null -w 'time_namelookup=%{time_namelookup}\ntime_connect=%{time_connect}\ntime_appconnect=%{time_appconnect}\ntime_starttransfer=%{time_starttransfer}\ntime_total=%{time_total}\nhttp_code=%{http_code}\n' "$api/users/1"
+          measure 03-get-customer -v --http1.1 "$api/users/1"
+          measure 04-head -I "$api/users/1"
+          measure 05-post-task -i -H 'Content-Type: application/json' --data '{"title":"Pack order NP-MAA-29874","completed":false,"userId":1}' "$api/todos"
+          measure 06-not-found -i "$api/todos/9999"
+          measure follow-up -o /dev/null -w 'GET /todos/201 HTTP %{http_code}\n' "$api/todos/201"
+          cat evidence/02-timing.txt evidence/follow-up.txt
+      - name: Run the collection once
+        shell: bash
+        run: |
+          set -o pipefail
+          npx --yes newman@6.2.3 run postman/nilepantry-api-exploration.postman_collection.json --iteration-count 1 --delay-request 500 --timeout-request 15000 --color off | tee evidence/runner.txt
+      - name: Retain text output for review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: measurements
+          path: evidence/*.txt
+          retention-days: 3
